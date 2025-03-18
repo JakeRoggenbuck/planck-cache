@@ -46,6 +46,10 @@ func main() {
 		key := c.Param("key")
 		value := c.Param("value")
 
+		if current_items > max_items {
+			clean_cache()
+		}
+
 		m.Lock()
 		data[key] = Node{Data: value, Uses: 0}
 		current_items += 1
