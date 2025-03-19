@@ -74,7 +74,7 @@ func main() {
 			return
 		}
 
-		c.JSON(200, gin.H{"key": key, "value": value})
+		c.JSON(200, gin.H{"key": key, "value": value.Data})
 	})
 
 	router.Run()
