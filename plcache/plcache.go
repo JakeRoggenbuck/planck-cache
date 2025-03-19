@@ -15,21 +15,19 @@ type CacheMetadata struct {
 	Current_items  int
 }
 
-type Cache struct {
-	Data  map[string]Node
-	Mutex sync.RWMutex
-	Meta  CacheMetadata
+type CleanupAlgo interface {
+	Clean_cache(c *Cache)
 }
 
-func Make_cache() Cache {
-	return Cache{Data: make(map[string]Node), Mutex: sync.RWMutex{}, Meta: Make_cache_meta()}
+type LRUAlgo struct{}
+
+func (a *LRUAlgo) Clean_cache(c *Cache) {
+	// TODO: Implement LRU
 }
 
-func Make_cache_meta() CacheMetadata {
-	return CacheMetadata{Most_used_item: 0, Max_items: MAX_ITEMS, Current_items: 0}
-}
+type CustomAlgo struct{}
 
-func (c *Cache) Clean_cache() {
+func (a *CustomAlgo) Clean_cache(c *Cache) {
 	var keys_to_remove []string
 
 	for key, value := range c.Data {
@@ -44,6 +42,25 @@ func (c *Cache) Clean_cache() {
 		delete(c.Data, keys_to_remove[k])
 	}
 	c.Mutex.Unlock()
+}
+
+type Cache struct {
+	Data  map[string]Node
+	Mutex sync.RWMutex
+	Meta  CacheMetadata
+	Algo  CleanupAlgo
+}
+
+func Make_cache() Cache {
+	return Cache{Data: make(map[string]Node), Mutex: sync.RWMutex{}, Meta: Make_cache_meta()}
+}
+
+func Make_cache_meta() CacheMetadata {
+	return CacheMetadata{Most_used_item: 0, Max_items: MAX_ITEMS, Current_items: 0}
+}
+
+func (c *Cache) Clean_cache() {
+	c.Algo.Clean_cache(c)
 }
 
 func (c *Cache) Add_use(key string) {
