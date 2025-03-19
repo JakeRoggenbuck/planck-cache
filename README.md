@@ -105,3 +105,6 @@ However, that would only be better if you do multiple requests from the same cli
 The other way to do this, is to call both APIs (cache and real source) and see which responds faster and use the faster one to respond.
 
 Note: swap out Python for whichever language you plan to use the PlanckCache in. Here Python just means the language you are writing the end consumer code in.
+
+## Future Considerations
+- If you have to use Python, it might make sense to have a really fast concurrent Go cache API but if you write it in Go anyway, it might make sense to have a Go cache library instead to add to your server.
