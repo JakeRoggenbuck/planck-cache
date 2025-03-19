@@ -2,11 +2,15 @@
 
 Simple and concurrent cache to improve performance of backend APIs written in Go.
 
+[![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://github.com/JakeRoggenbuck?tab=repositories&q=&type=&language=go&sort=stargazers)
+
 ## Features
 
 **Concurrent**, **Fast**, and **Simple**
 
 ## Usage Example
+
+### Python Example
 
 This is how PlanckCache can be used in Python.
 
@@ -37,6 +41,20 @@ if __name__ == "__main__":
 
     print(PlanckCache.get_key("name"))
 ```
+
+Run this example:
+
+```
+cd python-examples
+python3 example.py
+```
+
+```py
+{'message': 'Value set successfu
+{'key': 'name', 'value': 'Jake'}
+```
+
+### TypeScript Example
 
 This is how PlanckCache can be used in TypeScript.
 
@@ -82,6 +100,18 @@ class PlanckCache {
         console.error("Error:", error);
     }
 })();
+```
+
+Run this example:
+
+```
+cd typescript-examples
+deno run --allow-net main.ts
+```
+
+```ts
+{ message: "Value set successfully" }
+{ key: "name", value: "Jake" }
 ```
 
 ## TODO:
