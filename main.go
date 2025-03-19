@@ -5,9 +5,22 @@ import (
 	"sync"
 )
 
+const MAX_ITEMS = 10
+
 type Node struct {
 	Data string `json:"data"`
 	Uses int    `json:"uses"`
+}
+
+type Cache struct {
+	Data  map[string]Node
+	Mutex sync.RWMutex
+}
+
+type CacheMetadata struct {
+	most_used_item int
+	max_items      int
+	current_items  int
 }
 
 var (
@@ -17,6 +30,9 @@ var (
 	max_items     = 10
 	current_items = 0
 )
+
+var CACHE Cache = Cache{Data: make(map[string]Node), Mutex: sync.RWMutex{}}
+var CACHE_META CacheMetadata = CacheMetadata{most_used_item: 0, max_items: MAX_ITEMS, current_items: 0}
 
 func clean_cache() {
 	var keys_to_remove []string
