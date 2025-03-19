@@ -23,39 +23,31 @@ type CacheMetadata struct {
 	current_items  int
 }
 
-var (
-	data          = make(map[string]Node)
-	m             sync.RWMutex
-	most_used     int
-	max_items     = 10
-	current_items = 0
-)
-
 var CACHE Cache = Cache{Data: make(map[string]Node), Mutex: sync.RWMutex{}}
 var CACHE_META CacheMetadata = CacheMetadata{most_used_item: 0, max_items: MAX_ITEMS, current_items: 0}
 
 func clean_cache() {
 	var keys_to_remove []string
 
-	for key, value := range data {
-		if value.Uses < (most_used / 2) {
+	for key, value := range CACHE.Data {
+		if value.Uses < (CACHE_META.most_used_item / 2) {
 			keys_to_remove = append(keys_to_remove, key)
 		}
 	}
 
 	// Only lock the data hashmap when we need to
-	m.Lock()
+	CACHE.Mutex.Lock()
 	for k := range keys_to_remove {
-		delete(data, keys_to_remove[k])
+		delete(CACHE.Data, keys_to_remove[k])
 	}
-	m.Unlock()
+	CACHE.Mutex.Unlock()
 }
 
 func add_use(key string) {
-	m.Lock()
-	a := data[key]
+	CACHE.Mutex.Lock()
+	a := CACHE.Data[key]
 	a.Uses += 1
-	m.Unlock()
+	CACHE.Mutex.Unlock()
 }
 
 func main() {
@@ -65,14 +57,14 @@ func main() {
 		key := c.Param("key")
 		value := c.Param("value")
 
-		if current_items > max_items {
+		if CACHE_META.current_items > CACHE_META.max_items {
 			clean_cache()
 		}
 
-		m.Lock()
-		data[key] = Node{Data: value, Uses: 0}
-		current_items += 1
-		m.Unlock()
+		CACHE.Mutex.Lock()
+		CACHE.Data[key] = Node{Data: value, Uses: 0}
+		CACHE_META.current_items += 1
+		CACHE.Mutex.Unlock()
 
 		c.JSON(200, gin.H{
 			"message": "Value set successfully",
@@ -82,9 +74,9 @@ func main() {
 	router.GET("/get/:key", func(c *gin.Context) {
 		key := c.Param("key")
 
-		m.RLock()
-		value, exists := data[key]
-		m.RUnlock()
+		CACHE.Mutex.RLock()
+		value, exists := CACHE.Data[key]
+		CACHE.Mutex.RUnlock()
 
 		go add_use(key)
 
