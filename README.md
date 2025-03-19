@@ -108,3 +108,5 @@ Note: swap out Python for whichever language you plan to use the PlanckCache in.
 
 ## Future Considerations
 - If you have to use Python, it might make sense to have a really fast concurrent Go cache API but if you write it in Go anyway, it might make sense to have a Go cache library instead to add to your server.
+
+Because of this, I put the Cache stuff in `./plcache/plcache.go` and the route in `./main.go`

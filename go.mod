@@ -1,4 +1,4 @@
-module planck-cache
+module planckcache
 
 go 1.23.2
 
