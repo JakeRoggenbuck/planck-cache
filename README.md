@@ -2,6 +2,8 @@
 
 Simple and concurrent cache to improve performance of backend APIs written in Go.
 
+[![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://github.com/JakeRoggenbuck?tab=repositories&q=&type=&language=go&sort=stargazers)
+
 ## Features
 
 **Concurrent**, **Fast**, and **Simple**
