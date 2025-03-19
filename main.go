@@ -27,9 +27,12 @@ func clean_cache() {
 		}
 	}
 
+	// Only lock the data hashmap when we need to
+	m.Lock()
 	for k := range keys_to_remove {
 		delete(data, keys_to_remove[k])
 	}
+	m.Unlock()
 }
 
 func add_use(key string) {
