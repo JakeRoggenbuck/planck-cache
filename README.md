@@ -51,7 +51,7 @@ cd python-examples
 python3 example.py
 ```
 
-```json
+```ts
 {'message': 'Value set successfully'}
 {'key': 'name', 'value': 'Jake'}
 ```
@@ -111,7 +111,7 @@ cd typescript-examples
 deno run --allow-net main.ts
 ```
 
-```json
+```ts
 { message: "Value set successfully" }
 { key: "name", value: "Jake" }
 ```
