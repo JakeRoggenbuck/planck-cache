@@ -100,4 +100,8 @@ Can we have a set in Python that keeps track of the things that exist in the Go 
 
 We would then update this Python set every time we set a new item.
 
+However, that would only be better if you do multiple requests from the same client. We should also try to make it faster for any (even the first) call from the client.
+
+The other way to do this, is to call both APIs (cache and real source) and see which responds faster and use the faster one to respond.
+
 Note: swap out Python for whichever language you plan to use the PlanckCache in. Here Python just means the language you are writing the end consumer code in.
