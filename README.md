@@ -2,6 +2,8 @@
 
 Simple and concurrent cache to improve performance of backend APIs written in Go.
 
+PlanckCache is a concurrent cache Go package (`./plcache`) and batteries-included REST API that lets you use caching anywhere.
+
 [![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://github.com/JakeRoggenbuck?tab=repositories&q=&type=&language=go&sort=stargazers)
 
 ## Features
@@ -49,8 +51,8 @@ cd python-examples
 python3 example.py
 ```
 
-```py
-{'message': 'Value set successfu
+```ts
+{'message': 'Value set successfully'}
 {'key': 'name', 'value': 'Jake'}
 ```
 
