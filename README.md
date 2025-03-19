@@ -8,6 +8,8 @@ Simple and concurrent cache to improve performance of backend APIs written in Go
 
 ## Usage Example
 
+This is how PlanckCache can be used in Python.
+
 ```py
 import requests
 
@@ -35,6 +37,8 @@ if __name__ == "__main__":
 
     print(PlanckCache.get_key("name"))
 ```
+
+This is how PlanckCache can be used in TypeScript.
 
 ```ts
 class PlanckCache {
@@ -80,7 +84,7 @@ class PlanckCache {
 })();
 ```
 
-## TOOD:
+## TODO:
 - Make a strategy pattern and configuration options to change cache eviction method
     - Remove anything that is used less than half (or 1/c) as much as the most used
     - Remove lowest half (or 1/c)
