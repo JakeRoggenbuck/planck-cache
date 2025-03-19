@@ -36,6 +36,50 @@ if __name__ == "__main__":
     print(PlanckCache.get_key("name"))
 ```
 
+```ts
+class PlanckCache {
+    base_url: string;
+
+    constructor(base_url: string = "http://localhost:8080") {
+        this.base_url = base_url;
+    }
+
+    async setKey(key: string, value: string): Promise<any> {
+        const url = `${this.base_url}/set/${key}/${value}`;
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('Failed to set key-value pair');
+        }
+
+        return await response.json();
+    }
+
+    async getKey(key: string): Promise<any> {
+        const url = `${this.base_url}/get/${key}`;
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('Failed to get key-value pair');
+        }
+
+        return await response.json();
+    }
+}
+
+(async () => {
+    const client = new PlanckCache();
+
+    try {
+        console.log(await client.setKey("name", "Jake"));
+
+        console.log(await client.getKey("name"));
+    } catch (error) {
+        console.error("Error:", error);
+    }
+})();
+```
+
 ## TOOD:
 - Make a strategy pattern and configuration options to change cache eviction method
     - Remove anything that is used less than half (or 1/c) as much as the most used
@@ -48,4 +92,8 @@ if __name__ == "__main__":
 
 - Don't use lock and unlock for cache metadata, just the cache
     - You can prepare and count items in the cache to clear without using a mutex
-    - You can do any counting or data preperation concurrently and modify the cache after
+    - You can do any counting or data preparation concurrently and modify the cache after
+
+## Ideas
+
+Can we have a set in Python that keeps track of the things that exist in the Go cache? This was we can first check if an item exists in the cache, then if it does exist, we can retrieve it from the cache. This would then be much faster than requesting data from the backend and the backend using the cache. We would need to ensure that the Python set is one to one with the actual contents of the cache.
