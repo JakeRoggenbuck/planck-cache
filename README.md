@@ -98,4 +98,6 @@ class PlanckCache {
 
 Can we have a set in Python that keeps track of the things that exist in the Go cache? This was we can first check if an item exists in the cache, then if it does exist, we can retrieve it from the cache. This would then be much faster than requesting data from the backend and the backend using the cache. We would need to ensure that the Python set is one to one with the actual contents of the cache.
 
+We would then update this Python set every time we set a new item.
+
 Note: swap out Python for whichever language you plan to use the PlanckCache in. Here Python just means the language you are writing the end consumer code in.
